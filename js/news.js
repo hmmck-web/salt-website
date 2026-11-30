@@ -1,7 +1,7 @@
 
-/* ==============================================
-   SALT – NEWS FUNCTIONALITY
-   ============================================== */
+/* ==================================================
+   SALT WEBSITE — NEWS FUNCTIONALITY
+   ================================================== */
 
 (function () {
 
@@ -12,16 +12,12 @@
         document.currentScript.src
     );
 
-    const news = Array.isArray(window.SALT_NEWS)
-        ? window.SALT_NEWS
-        : [];
-
     const categories = [
-        "Association updates",
-        "Conference news",
-        "Professional learning",
-        "Languages in Scotland",
-        "Partner news"
+        "SALT Updates",
+        "Conference News",
+        "Professional Learning",
+        "Curriculum News",
+        "Partner News"
     ];
 
     const categoryKeys = {
@@ -32,18 +28,18 @@
         "Partner News": "partner"
     };
 
-    const rotationInterval = 6000;
+    const categoryIcons = {
+        "SALT Updates": "megaphone",
+        "Conference News": "users",
+        "Professional Learning": "graduation-cap",
+        "Curriculum News": "book-open",
+        "Partner News": "handshake"
+    };
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
 
-    let selectedCategory = "All news";
-
-
-    /* ==========================================
-       1. HELPER FUNCTIONS
-       ========================================== */
+    /* ==================================================
+       GENERAL HELPERS
+       ================================================== */
 
     function createElement(tag, className, text) {
 
@@ -61,33 +57,74 @@
 
     }
 
+
+    function createLink(text, href, className) {
+
+        const link = createElement(
+            "a",
+            className,
+            text
+        );
+
+        link.href = href;
+
+        return link;
+
+    }
+
+
     function resolvePath(path) {
 
-        if (!path) return "";
+        if (!path || typeof path !== "string") {
+            return "";
+        }
 
         try {
 
             const url = new URL(path, siteRoot);
 
             if (
-                url.protocol === "https:" ||
-                url.protocol === "http:" ||
-                url.protocol === "file:"
+                ["http:", "https:", "file:"]
+                    .includes(url.protocol)
             ) {
                 return url.href;
             }
 
         } catch (error) {
-
-            console.warn("Invalid news path:", path);
-
+            return "";
         }
 
         return "";
 
     }
 
+
+    function formatDate(date) {
+
+        if (!date) {
+            return "";
+        }
+
+        const value = new Date(date + "T12:00:00");
+
+        if (Number.isNaN(value.getTime())) {
+            return "";
+        }
+
+        return value.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+    }
+
+
     function getPublishedNews() {
+
+        const news = Array.isArray(window.SALT_NEWS)
+            ? window.SALT_NEWS
+            : [];
 
         return news
             .filter(article =>
@@ -104,163 +141,159 @@
 
     }
 
-    function formatDate(date) {
-
-        if (!date) return "";
-
-        const value = new Date(date + "T12:00:00");
-
-        if (Number.isNaN(value.getTime())) {
-            return date;
-        }
-
-        return value.toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        });
-
-    }
-
-    function getCategoryKey(category) {
-
-        return categoryKeys[category] || "association";
-
-    }
 
     function getArticleURL(article) {
 
-        const url = new URL(
-            "pages/news-article.html",
-            siteRoot
+        return resolvePath(
+            "pages/news-article.html?id=" +
+            encodeURIComponent(article.id)
         );
-
-        url.searchParams.set("id", article.id);
-
-        return url.href;
-
-    }
-
-    function createLink(text, url, className) {
-
-        const link = createElement(
-            "a",
-            className,
-            text
-        );
-
-        link.href = url;
-
-        return link;
 
     }
 
 
-    /* ==========================================
-       2. ICONS
-       ========================================== */
+    /* ==================================================
+       SVG ICONS
+       ================================================== */
 
-    function createIcon(type) {
+    const iconShapes = {
 
-        const icons = {
+        "online-learning": `
+            <rect x="3" y="2" width="18" height="15" rx="2"/>
+            <path d="M3 17 1 21h22l-2-4"/>
+            <path d="M10 19h4"/>
+            <path d="m6 8 6-3 6 3-6 3-6-3Z"/>
+            <path d="M8 9v4c2 2 6 2 8 0V9"/>
+            <path d="M18 8v5"/>
+        `,
 
-            newspaper: `
-                <rect x="4" y="3" width="16"
-                      height="18" rx="2"/>
-                <path d="M8 7h8M8 11h8
-                         M8 15h3M8 18h3
-                         M14 15h2v3h-2z"/>
-            `,
+        "megaphone": `
+            <path d="m3 9 16-5v16L3 15Z"/>
+            <path d="M3 9H1v6h2"/>
+            <path d="m6 16 2 5h4l-2-6"/>
+            <path d="M22 9v6"/>
+        `,
 
-            association: `
-                <circle cx="9" cy="7" r="3"/>
-                <circle cx="17" cy="8" r="2.5"/>
-                <path d="M3 20v-3a6 6 0 0 1 12 0v3
-                         M15 13a5 5 0 0 1 6 5v2"/>
-            `,
+        "users": `
+            <circle cx="9" cy="7" r="3"/>
+            <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+            <path d="M17 4a3 3 0 0 1 0 6"/>
+            <path d="M18 13a5 5 0 0 1 4 5v3"/>
+        `,
 
-            conference: `
-                <rect x="3" y="3" width="18"
-                      height="13" rx="2"/>
-                <path d="M12 16v5M8 21h8
-                         M7 12l4-4 3 3 3-5"/>
-            `,
+        "graduation-cap": `
+            <path d="m2 9 10-5 10 5-10 5Z"/>
+            <path d="M6 11v6c4 4 8 4 12 0v-6"/>
+            <path d="M22 9v8"/>
+        `,
 
-            clpl: `
-                <path d="m2 9 10-5 10 5-10 5z
-                         M6 11v6c4 3 8 3 12 0v-6
-                         M22 9v7"/>
-            `,
+        "book-open": `
+            <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
+            <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2Z"/>
+            <path d="M12 6v15"/>
+        `,
 
-            languages: `
-                <circle cx="12" cy="12" r="9"/>
-                <ellipse cx="12" cy="12"
-                         rx="4" ry="9"/>
-                <path d="M3 12h18
-                         M5 7h14M5 17h14"/>
-            `,
+        "handshake": `
+            <path d="m2 8 4-4 4 2"/>
+            <path d="m22 8-4-4-5 2-5 5 2 2 4-3 6 6"/>
+            <path d="m2 8 2 7 7 6 3-2"/>
+            <path d="m22 8-2 8-3 3-3-3"/>
+            <path d="m11 15 5 5"/>
+            <path d="m8 18 3 3"/>
+        `,
 
-            partner: `
-                <path d="m3 12 5-5 4 3 4-3 5 5
-                         -7 7-2-2-2 2z"/>
-                <path d="m8 7 4 4 3-2"/>
-            `,
+        "calendar": `
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M8 3v4M16 3v4M3 10h18"/>
+        `,
 
-            previous: `
-                <path d="m15 6-6 6 6 6"/>
-            `,
+        "clock": `
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+        `,
 
-            next: `
-                <path d="m9 6 6 6-6 6"/>
-            `,
+        "video": `
+            <rect x="3" y="5" width="13" height="14" rx="2"/>
+            <path d="m16 10 5-4v12l-5-4"/>
+        `,
 
-            pause: `
-                <path d="M9 5v14M15 5v14"
-                      stroke-width="3"/>
-            `,
+        "user": `
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>
+        `,
 
-            play: `
-                <path d="m8 5 12 7-12 7z"
-                      fill="currentColor"/>
-            `,
+        "location": `
+            <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+        `,
 
-            arrow: `
-                <path d="M4 12h16m-6-6 6 6-6 6"/>
-            `,
+        "ticket": `
+            <path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/>
+            <path d="M13 5v2m0 4v2m0 4v2"/>
+        `,
 
-            back: `
-                <path d="M20 12H4m6-6-6 6 6 6"/>
-            `
+        "information": `
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v6M12 7h.01"/>
+        `,
 
-        };
+        "previous": `
+            <path d="m15 5-7 7 7 7"/>
+        `,
 
-        const wrapper = createElement("span");
+        "next": `
+            <path d="m9 5 7 7-7 7"/>
+        `,
 
-        wrapper.setAttribute("aria-hidden", "true");
-        wrapper.style.display = "inline-flex";
+        "pause": `
+            <path d="M9 5v14M15 5v14"/>
+        `,
 
-        wrapper.innerHTML = `
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.8"
-                 stroke-linecap="round"
-                 stroke-linejoin="round">
+        "play": `
+            <path d="m8 5 12 7-12 7Z"/>
+        `
 
-                ${icons[type] || icons.newspaper}
+    };
 
+
+    function createIcon(name, size = 24) {
+
+        const shape =
+            Object.prototype.hasOwnProperty.call(
+                iconShapes,
+                name
+            )
+                ? iconShapes[name]
+                : iconShapes.information;
+
+        const template = document.createElement("template");
+
+        template.innerHTML = `
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="${size}"
+                height="${size}"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+            >
+                ${shape}
             </svg>
-        `;
+        `.trim();
 
-        return wrapper;
+        return template.content.firstElementChild;
 
     }
 
 
-    /* ==========================================
-       3. ARTICLE METADATA
-       ========================================== */
+    /* ==================================================
+       ARTICLE METADATA
+       ================================================== */
 
     function createMetadata(article) {
 
@@ -269,365 +302,354 @@
             "news-meta"
         );
 
-        if (article.date) {
+        const date = createElement(
+            "time",
+            "news-date",
+            formatDate(article.date)
+        );
 
-            const date = createElement(
-                "time",
-                "news-date",
-                formatDate(article.date)
-            );
+        date.dateTime = article.date || "";
 
-            date.dateTime = article.date;
+        metadata.appendChild(date);
 
-            metadata.appendChild(date);
+        const category = createElement(
+            "span",
+            "news-category news-category-" +
+            (categoryKeys[article.category] || "association"),
+            article.category || "SALT Updates"
+        );
 
-        }
-
-        if (article.category) {
-
-            metadata.appendChild(
-                createElement(
-                    "span",
-                    "news-category news-category-" +
-                    getCategoryKey(article.category),
-                    article.category
-                )
-            );
-
-        }
+        metadata.appendChild(category);
 
         return metadata;
 
     }
 
 
-    /* ==========================================
-       4. ARTICLE IMAGES
-       ========================================== */
+    /* ==================================================
+       BRANDED NEWS BANNERS
+       ================================================== */
 
     function createPlaceholder(article) {
 
-        const category = getCategoryKey(
-            article.category
-        );
-
-        const placeholder = createElement(
+        const banner = createElement(
             "div",
-            "news-image-placeholder " +
-            "news-placeholder-" + category
+            "news-placeholder news-text-banner"
         );
 
-        placeholder.setAttribute(
-            "aria-hidden",
-            "true"
+        const iconName =
+            article.bannerIcon &&
+            article.bannerIcon !== "automatic" &&
+            Object.prototype.hasOwnProperty.call(
+                iconShapes,
+                article.bannerIcon
+            )
+                ? article.bannerIcon
+                : categoryIcons[article.category] ||
+                  "megaphone";
+
+        const icon = createElement(
+            "div",
+            "news-banner-icon"
         );
 
-        placeholder.appendChild(
-            createIcon(category)
+        icon.appendChild(
+            createIcon(iconName, 64)
         );
 
-        return placeholder;
+        banner.appendChild(icon);
+
+        const title = createElement(
+            "h3",
+            "news-banner-title",
+            article.title
+        );
+
+        banner.appendChild(title);
+
+        return banner;
 
     }
 
-    function createArticleMedia(article, featured) {
+
+    function createArticleMedia(article) {
 
         const media = createElement(
             "div",
-            featured
-                ? "news-slide-media"
-                : "news-card-media"
+            "news-card-media"
         );
 
-        const imagePath = resolvePath(article.image);
+        const imageURL = resolvePath(article.image);
 
-        if (!imagePath) {
+        if (imageURL) {
+
+            const image = createElement(
+                "img",
+                "news-card-image"
+            );
+
+            image.src = imageURL;
+
+            image.alt = article.imageAlt || "";
+
+            image.loading = "lazy";
+
+            media.appendChild(image);
+
+        } else {
+
+            media.classList.add(
+                "news-card-media-banner"
+            );
 
             media.appendChild(
                 createPlaceholder(article)
             );
 
-            return media;
-
         }
-
-        const image = createElement(
-            "img",
-            featured
-                ? "news-slide-image"
-                : "news-card-image"
-        );
-
-        image.alt = article.imageAlt || "";
-        image.loading = featured ? "eager" : "lazy";
-        image.decoding = "async";
-
-        image.addEventListener(
-            "error",
-            function () {
-
-                media.replaceChildren(
-                    createPlaceholder(article)
-                );
-
-            },
-            { once: true }
-        );
-
-        image.src = imagePath;
-
-        media.appendChild(image);
 
         return media;
 
     }
 
 
-    /* ==========================================
-       5. EMPTY STATES
-       ========================================== */
+    /* ==================================================
+       NEWS CARDS
+       ================================================== */
 
-    function createEmptyState(title, message) {
+    function createNewsCard(article) {
 
-        const container = createElement(
+        const card = createElement(
+            "article",
+            "news-card"
+        );
+
+        const hasImage = Boolean(
+            resolvePath(article.image)
+        );
+
+        if (!hasImage) {
+            card.classList.add("news-card-with-banner");
+        }
+
+        card.appendChild(
+            createArticleMedia(article)
+        );
+
+        const body = createElement(
             "div",
-            "news-empty"
+            "news-card-content"
         );
 
-        const icon = createElement(
-            "div",
-            "news-empty-icon"
+        body.appendChild(
+            createMetadata(article)
         );
 
-        icon.appendChild(
-            createIcon("newspaper")
+        /* Only show a body title when a photo is used */
+
+        if (hasImage) {
+
+            body.appendChild(
+                createElement(
+                    "h3",
+                    "news-card-title",
+                    article.title
+                )
+            );
+
+        }
+
+        body.appendChild(
+            createElement(
+                "p",
+                "news-card-summary",
+                article.summary || ""
+            )
         );
 
-        container.appendChild(icon);
-
-        container.appendChild(
-            createElement("h3", "", title)
+        const link = createLink(
+            "Read more →",
+            getArticleURL(article),
+            "news-read-more"
         );
 
-        container.appendChild(
-            createElement("p", "", message)
+        link.setAttribute(
+            "aria-label",
+            "Read more: " + article.title
         );
 
-        return container;
+        body.appendChild(link);
+
+        card.appendChild(body);
+
+        return card;
 
     }
 
 
-    /* ==========================================
-       6. FEATURED NEWS SLIDES
-       ========================================== */
+    /* ==================================================
+       FEATURED NEWS CAROUSEL
+       ================================================== */
 
-    function createFeaturedSlide(article, index, total) {
+    function createFeaturedSlide(article) {
 
         const slide = createElement(
             "article",
             "news-slide"
         );
 
-        slide.setAttribute("role", "group");
-
-        slide.setAttribute(
-            "aria-roledescription",
-            "slide"
+        const hasImage = Boolean(
+            resolvePath(article.image)
         );
 
-        slide.setAttribute(
-            "aria-label",
-            `${index + 1} of ${total}: ${article.title}`
-        );
+        const media = createArticleMedia(article);
 
-        slide.hidden = true;
+        media.classList.add("news-slide-media");
 
-        slide.appendChild(
-            createArticleMedia(article, true)
-        );
+        slide.appendChild(media);
 
-        const content = createElement(
+        const body = createElement(
             "div",
             "news-slide-content"
         );
 
-        content.appendChild(
+        body.appendChild(
             createMetadata(article)
         );
 
-        content.appendChild(
-            createElement(
-                "h3",
-                "",
-                article.title
-            )
-        );
+        if (hasImage) {
 
-        if (article.summary) {
-
-            content.appendChild(
+            body.appendChild(
                 createElement(
-                    "p",
-                    "",
-                    article.summary
+                    "h3",
+                    "news-slide-title",
+                    article.title
                 )
             );
 
         }
 
+        body.appendChild(
+            createElement(
+                "p",
+                "news-slide-summary",
+                article.summary || ""
+            )
+        );
+
         const link = createLink(
-            "Read full article →",
+            "Read more →",
             getArticleURL(article),
             "btn btn-primary"
         );
 
         link.setAttribute(
             "aria-label",
-            `Read full article: ${article.title}`
+            "Read more: " + article.title
         );
 
-        content.appendChild(link);
+        body.appendChild(link);
 
-        slide.appendChild(content);
+        slide.appendChild(body);
 
         return slide;
 
     }
 
-    function createCarouselButton(
-        className,
-        label,
-        iconType
-    ) {
 
-        const button = createElement(
-            "button",
-            className
-        );
-
-        button.type = "button";
-
-        button.setAttribute("aria-label", label);
-
-        button.title = label;
-
-        button.appendChild(
-            createIcon(iconType)
-        );
-
-        return button;
-
-    }
-
-
-    /* ==========================================
-       7. FEATURED NEWS CAROUSEL
-       ========================================== */
-
-    function renderFeaturedNews() {
+    function renderFeaturedNews(articles) {
 
         const section = document.getElementById(
             "news-featured"
         );
 
-        const container = document.getElementById(
+        const carousel = document.getElementById(
             "news-carousel"
         );
 
-        if (!section || !container) return;
+        if (!section || !carousel) {
+            return;
+        }
 
-        const articles = getPublishedNews().slice(0, 3);
+        const featured = articles.slice(0, 3);
 
-        container.replaceChildren();
+        carousel.replaceChildren();
 
-        section.hidden = !articles.length;
+        if (!featured.length) {
 
-        if (!articles.length) return;
+            section.hidden = true;
 
-        container.setAttribute(
-            "aria-roledescription",
-            "carousel"
-        );
+            return;
 
-        container.setAttribute(
-            "role",
-            "region"
-        );
+        }
 
-        container.setAttribute(
-            "aria-label",
-            "Latest SALT news"
-        );
+        section.hidden = false;
 
         const viewport = createElement(
             "div",
             "news-carousel-viewport"
         );
 
-        const slides = articles.map(
-            (article, index) => {
-
-                const slide = createFeaturedSlide(
-                    article,
-                    index,
-                    articles.length
-                );
-
-                viewport.appendChild(slide);
-
-                return slide;
-
-            }
+        const slides = featured.map(article =>
+            createFeaturedSlide(article)
         );
 
-        container.appendChild(viewport);
-
-        const status = createElement(
-            "div",
-            "news-carousel-status"
+        slides.forEach(slide =>
+            viewport.appendChild(slide)
         );
 
-        status.setAttribute(
-            "aria-live",
-            "polite"
-        );
-
-        status.setAttribute(
-            "aria-atomic",
-            "true"
-        );
-
-        container.appendChild(status);
+        carousel.appendChild(viewport);
 
         let activeIndex = 0;
+
         let timer = null;
 
-        let manuallyPaused = reducedMotion.matches;
-        let hovering = false;
+        let hovered = false;
+
         let focused = false;
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        let autoplay =
+            featured.length > 1 &&
+            !reducedMotion.matches;
 
         const dots = [];
 
         let pauseButton = null;
 
 
-        /* Display a selected slide */
-
-        function showSlide(index, announce = false) {
+        function showSlide(index) {
 
             activeIndex =
-                (index + slides.length) % slides.length;
+                (index + slides.length) %
+                slides.length;
 
             slides.forEach((slide, i) => {
 
                 const active = i === activeIndex;
 
-                slide.hidden = !active;
-
                 slide.classList.toggle(
                     "is-active",
                     active
+                );
+
+                slide.classList.toggle(
+                    "active",
+                    active
+                );
+
+                slide.hidden = !active;
+
+                slide.style.display = active
+                    ? "grid"
+                    : "none";
+
+                slide.setAttribute(
+                    "aria-hidden",
+                    String(!active)
                 );
 
             });
@@ -641,38 +663,22 @@
                     active
                 );
 
-                if (active) {
+                dot.classList.toggle(
+                    "active",
+                    active
+                );
 
-                    dot.setAttribute(
-                        "aria-current",
-                        "true"
-                    );
-
-                } else {
-
-                    dot.removeAttribute(
-                        "aria-current"
-                    );
-
-                }
+                dot.setAttribute(
+                    "aria-current",
+                    active ? "true" : "false"
+                );
 
             });
-
-            if (announce) {
-
-                status.textContent =
-                    `Article ${activeIndex + 1} of ` +
-                    `${slides.length}: ` +
-                    articles[activeIndex].title;
-
-            }
 
         }
 
 
-        /* Stop automatic rotation */
-
-        function stopRotation() {
+        function clearTimer() {
 
             if (timer !== null) {
 
@@ -685,121 +691,129 @@
         }
 
 
-        /* Start automatic rotation */
+        function updatePauseButton() {
 
-        function startRotation() {
-
-            stopRotation();
-
-            if (
-                slides.length < 2 ||
-                manuallyPaused ||
-                hovering ||
-                focused ||
-                document.hidden ||
-                reducedMotion.matches
-            ) {
+            if (!pauseButton) {
                 return;
             }
 
-            timer = window.setInterval(
-                function () {
-
-                    showSlide(activeIndex + 1);
-
-                },
-                rotationInterval
-            );
-
-        }
-
-
-        /* Update the pause/play button */
-
-        function updatePauseButton() {
-
-            if (!pauseButton) return;
-
-            const label = reducedMotion.matches
-                ? "Automatic rotation disabled"
-                : manuallyPaused
-                    ? "Play automatic rotation"
-                    : "Pause automatic rotation";
-
             pauseButton.replaceChildren(
                 createIcon(
-                    manuallyPaused ||
-                    reducedMotion.matches
-                        ? "play"
-                        : "pause"
+                    autoplay ? "pause" : "play"
                 )
             );
 
             pauseButton.setAttribute(
                 "aria-label",
-                label
+                autoplay
+                    ? "Pause featured news"
+                    : "Play featured news"
             );
-
-            pauseButton.title = label;
-
-            pauseButton.disabled =
-                reducedMotion.matches;
 
         }
 
 
-        /* Manual navigation stops rotation */
+        function startTimer() {
 
-        function navigateManually(index) {
+            clearTimer();
 
-            manuallyPaused = true;
+            if (
+                !autoplay ||
+                hovered ||
+                focused ||
+                document.hidden ||
+                slides.length < 2
+            ) {
+                return;
+            }
 
-            stopRotation();
+            timer = window.setInterval(() => {
 
-            showSlide(index, true);
+                showSlide(activeIndex + 1);
+
+            }, 6000);
+
+        }
+
+
+        function stopAutoplay() {
+
+            autoplay = false;
+
+            clearTimer();
 
             updatePauseButton();
 
         }
 
 
-        /* Single article: no controls needed */
+        function navigate(index) {
 
-        if (articles.length === 1) {
+            stopAutoplay();
 
-            showSlide(0);
-
-            return;
+            showSlide(index);
 
         }
 
 
-        /* Create navigation controls */
+        showSlide(0);
+
+        /* One article does not require carousel controls */
+
+        if (slides.length === 1) {
+            return;
+        }
+
 
         const controls = createElement(
             "div",
             "news-carousel-controls"
         );
 
-        const previousButton = createCarouselButton(
-            "news-carousel-arrow",
-            "Previous news article",
+
+        function createControl(label, iconName) {
+
+            const button = createElement(
+                "button",
+                "news-carousel-arrow"
+            );
+
+            button.type = "button";
+
+            button.setAttribute(
+                "aria-label",
+                label
+            );
+
+            button.appendChild(
+                createIcon(iconName)
+            );
+
+            return button;
+
+        }
+
+
+        const previous = createControl(
+            "Previous featured article",
             "previous"
         );
 
-        previousButton.addEventListener(
-            "click",
-            () => navigateManually(activeIndex - 1)
-        );
+        previous.addEventListener("click", () => {
 
-        controls.appendChild(previousButton);
+            navigate(activeIndex - 1);
+
+        });
+
+        controls.appendChild(previous);
+
 
         const dotContainer = createElement(
             "div",
             "news-carousel-dots"
         );
 
-        articles.forEach((article, index) => {
+        featured.forEach((article, index) => {
 
             const dot = createElement(
                 "button",
@@ -810,13 +824,14 @@
 
             dot.setAttribute(
                 "aria-label",
-                `Show article ${index + 1}: ${article.title}`
+                "Show article " + (index + 1)
             );
 
-            dot.addEventListener(
-                "click",
-                () => navigateManually(index)
-            );
+            dot.addEventListener("click", () => {
+
+                navigate(index);
+
+            });
 
             dots.push(dot);
 
@@ -826,145 +841,120 @@
 
         controls.appendChild(dotContainer);
 
-        const nextButton = createCarouselButton(
-            "news-carousel-arrow",
-            "Next news article",
+
+        const next = createControl(
+            "Next featured article",
             "next"
         );
 
-        nextButton.addEventListener(
-            "click",
-            () => navigateManually(activeIndex + 1)
-        );
+        next.addEventListener("click", () => {
 
-        controls.appendChild(nextButton);
+            navigate(activeIndex + 1);
 
-        pauseButton = createCarouselButton(
-            "news-carousel-pause",
-            "Pause automatic rotation",
+        });
+
+        controls.appendChild(next);
+
+
+        pauseButton = createControl(
+            "Pause featured news",
             "pause"
         );
 
-        pauseButton.addEventListener(
-            "click",
-            function () {
-
-                if (reducedMotion.matches) return;
-
-                manuallyPaused = !manuallyPaused;
-
-                updatePauseButton();
-
-                startRotation();
-
-            }
+        pauseButton.classList.add(
+            "news-carousel-pause"
         );
+
+        pauseButton.addEventListener("click", () => {
+
+            autoplay = !autoplay;
+
+            updatePauseButton();
+
+            startTimer();
+
+        });
 
         controls.appendChild(pauseButton);
 
-        container.appendChild(controls);
+        carousel.appendChild(controls);
 
 
-        /* Pause when hovering */
+        /* Pause on hover */
 
-        container.addEventListener(
-            "mouseenter",
-            function () {
+        carousel.addEventListener("mouseenter", () => {
 
-                hovering = true;
+            hovered = true;
 
-                stopRotation();
+            clearTimer();
 
-            }
-        );
+        });
 
-        container.addEventListener(
-            "mouseleave",
-            function () {
+        carousel.addEventListener("mouseleave", () => {
 
-                hovering = false;
+            hovered = false;
 
-                startRotation();
+            startTimer();
 
-            }
-        );
+        });
 
 
         /* Pause during keyboard interaction */
 
-        container.addEventListener(
-            "focusin",
-            function () {
+        carousel.addEventListener("focusin", () => {
 
-                focused = true;
+            focused = true;
 
-                stopRotation();
+            clearTimer();
 
-            }
-        );
+        });
 
-        container.addEventListener(
-            "focusout",
-            function (event) {
+        carousel.addEventListener("focusout", event => {
 
-                if (
-                    !container.contains(
-                        event.relatedTarget
-                    )
-                ) {
+            if (!carousel.contains(event.relatedTarget)) {
 
-                    focused = false;
+                focused = false;
 
-                    startRotation();
-
-                }
+                startTimer();
 
             }
-        );
+
+        });
 
 
         /* Keyboard navigation */
 
-        container.addEventListener(
-            "keydown",
-            function (event) {
+        controls.addEventListener("keydown", event => {
 
-                if (event.key === "ArrowLeft") {
+            if (event.key === "ArrowLeft") {
 
-                    event.preventDefault();
+                event.preventDefault();
 
-                    navigateManually(activeIndex - 1);
-
-                }
-
-                if (event.key === "ArrowRight") {
-
-                    event.preventDefault();
-
-                    navigateManually(activeIndex + 1);
-
-                }
+                navigate(activeIndex - 1);
 
             }
-        );
+
+            if (event.key === "ArrowRight") {
+
+                event.preventDefault();
+
+                navigate(activeIndex + 1);
+
+            }
+
+        });
 
 
-        /* Mobile swipe navigation */
+        /* Touch navigation */
 
-        let touchStartX = 0;
-        let touchStartY = 0;
+        let touchStart = null;
 
         viewport.addEventListener(
             "touchstart",
-            function (event) {
+            event => {
 
-                touchStartX =
+                touchStart =
                     event.changedTouches[0].clientX;
-
-                touchStartY =
-                    event.changedTouches[0].clientY;
-
-                stopRotation();
 
             },
             { passive: true }
@@ -972,384 +962,370 @@
 
         viewport.addEventListener(
             "touchend",
-            function (event) {
+            event => {
 
-                const differenceX =
+                if (touchStart === null) {
+                    return;
+                }
+
+                const distance =
                     event.changedTouches[0].clientX -
-                    touchStartX;
+                    touchStart;
 
-                const differenceY =
-                    event.changedTouches[0].clientY -
-                    touchStartY;
+                if (Math.abs(distance) > 50) {
 
-                if (
-                    Math.abs(differenceX) > 60 &&
-                    Math.abs(differenceX) >
-                    Math.abs(differenceY)
-                ) {
-
-                    navigateManually(
+                    navigate(
                         activeIndex +
-                        (differenceX < 0 ? 1 : -1)
+                        (distance < 0 ? 1 : -1)
                     );
 
-                } else {
-
-                    startRotation();
-
                 }
+
+                touchStart = null;
 
             },
             { passive: true }
         );
 
-        viewport.addEventListener(
-            "touchcancel",
-            startRotation
-        );
 
+        /* Stop rotation when an article is selected */
 
-        /* Pause when opening an article */
+        viewport.addEventListener("click", event => {
 
-        viewport.addEventListener(
-            "click",
-            function (event) {
+            if (event.target.closest("a")) {
 
-                if (event.target.closest("a")) {
-
-                    manuallyPaused = true;
-
-                    stopRotation();
-
-                    updatePauseButton();
-
-                }
+                stopAutoplay();
 
             }
-        );
 
+        });
 
-        /* Pause when browser tab is inactive */
 
         document.addEventListener(
             "visibilitychange",
-            startRotation
+            startTimer
         );
 
 
-        /* Respect reduced-motion preferences */
+        if (reducedMotion.addEventListener) {
 
-        reducedMotion.addEventListener(
-            "change",
-            function () {
+            reducedMotion.addEventListener(
+                "change",
+                event => {
 
-                if (reducedMotion.matches) {
-
-                    manuallyPaused = true;
+                    if (event.matches) {
+                        stopAutoplay();
+                    }
 
                 }
+            );
 
-                updatePauseButton();
-
-                startRotation();
-
-            }
-        );
-
-
-        /* Initialise carousel */
+        }
 
         showSlide(0);
 
         updatePauseButton();
 
-        startRotation();
+        startTimer();
 
     }
 
 
-    /* ==========================================
-       8. NEWS ARTICLE CARDS
-       ========================================== */
+    /* ==================================================
+       ALL NEWS AND CATEGORY FILTERING
+       ================================================== */
 
-    function createNewsCard(article) {
+    function renderAllNews(articles) {
 
-        const card = createElement(
-            "article",
-            "news-card"
+        const grid = document.getElementById(
+            "news-grid"
         );
 
-        card.appendChild(
-            createArticleMedia(article, false)
-        );
-
-        const content = createElement(
-            "div",
-            "news-card-content"
-        );
-
-        content.appendChild(
-            createMetadata(article)
-        );
-
-        content.appendChild(
-            createElement(
-                "h3",
-                "",
-                article.title
-            )
-        );
-
-        if (article.summary) {
-
-            content.appendChild(
-                createElement(
-                    "p",
-                    "",
-                    article.summary
-                )
-            );
-
-        }
-
-        const link = createLink(
-            "Read more",
-            getArticleURL(article),
-            "news-card-link"
-        );
-
-        link.setAttribute(
-            "aria-label",
-            `Read more: ${article.title}`
-        );
-
-        link.appendChild(
-            createIcon("arrow")
-        );
-
-        content.appendChild(link);
-
-        card.appendChild(content);
-
-        return card;
-
-    }
-
-
-    /* ==========================================
-       9. CATEGORY FILTERS
-       ========================================== */
-
-    function renderFilters() {
-
-        const container = document.getElementById(
+        const filters = document.getElementById(
             "news-filters"
         );
 
-        if (!container) return;
+        const results = document.getElementById(
+            "news-results-count"
+        );
 
-        container.replaceChildren();
+        if (!grid) {
+            return;
+        }
 
-        const articles = getPublishedNews();
+        let selectedCategory = "All news";
 
-        container.hidden = !articles.length;
 
-        if (!articles.length) return;
+        function renderGrid() {
 
-        const filterCategories = [
-            "All news",
-            ...categories
-        ];
+            grid.replaceChildren();
 
-        filterCategories.forEach(category => {
+            const visible =
+                selectedCategory === "All news"
+                    ? articles
+                    : articles.filter(article =>
+                        article.category === selectedCategory
+                    );
 
-            const button = createElement(
-                "button",
-                "news-filter",
-                category
-            );
+            if (results) {
 
-            button.type = "button";
+                results.hidden = !articles.length;
 
-            const active =
-                category === selectedCategory;
+                results.textContent =
+                    visible.length +
+                    (visible.length === 1
+                        ? " article"
+                        : " articles");
 
-            button.classList.toggle(
-                "is-active",
-                active
-            );
+            }
 
-            button.setAttribute(
-                "aria-pressed",
-                String(active)
-            );
+            if (!visible.length) {
 
-            button.addEventListener(
-                "click",
-                function () {
+                const empty = createElement(
+                    "div",
+                    "news-empty-state"
+                );
+
+                empty.appendChild(
+                    createElement(
+                        "h3",
+                        "",
+                        articles.length
+                            ? "No articles in this category"
+                            : "News coming soon"
+                    )
+                );
+
+                empty.appendChild(
+                    createElement(
+                        "p",
+                        "",
+                        "Check back for the latest news and updates from SALT."
+                    )
+                );
+
+                grid.appendChild(empty);
+
+                return;
+
+            }
+
+            visible.forEach(article => {
+
+                grid.appendChild(
+                    createNewsCard(article)
+                );
+
+            });
+
+        }
+
+
+        if (filters) {
+
+            filters.replaceChildren();
+
+            filters.hidden = !articles.length;
+
+            ["All news", ...categories].forEach(category => {
+
+                const button = createElement(
+                    "button",
+                    "news-filter-button",
+                    category
+                );
+
+                button.type = "button";
+
+                const active =
+                    category === selectedCategory;
+
+                button.classList.toggle(
+                    "is-active",
+                    active
+                );
+
+                button.classList.toggle(
+                    "active",
+                    active
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+
+                button.addEventListener("click", () => {
 
                     selectedCategory = category;
 
-                    container
-                        .querySelectorAll(".news-filter")
+                    filters
+                        .querySelectorAll("button")
                         .forEach(filter => {
 
-                            const isSelected =
+                            const selected =
                                 filter === button;
 
                             filter.classList.toggle(
                                 "is-active",
-                                isSelected
+                                selected
+                            );
+
+                            filter.classList.toggle(
+                                "active",
+                                selected
                             );
 
                             filter.setAttribute(
                                 "aria-pressed",
-                                String(isSelected)
+                                String(selected)
                             );
 
                         });
 
-                    renderNewsGrid();
+                    renderGrid();
+
+                });
+
+                filters.appendChild(button);
+
+            });
+
+        }
+
+        renderGrid();
+
+    }
+
+
+    /* ==================================================
+       STRUCTURED ARTICLE CONTENT
+       ================================================== */
+
+    function renderContentBlock(block, content) {
+
+        /* Standard paragraph */
+
+        if (typeof block === "string") {
+
+            content.appendChild(
+                createElement("p", "", block)
+            );
+
+            return;
+
+        }
+
+        if (!block || typeof block !== "object") {
+            return;
+        }
+
+
+        /* Bullet-point list */
+
+        if (block.type === "list") {
+
+            const list = createElement(
+                "ul",
+                "news-article-list"
+            );
+
+            const items = Array.isArray(block.items)
+                ? block.items
+                : [];
+
+            items.forEach(item => {
+
+                if (typeof item === "string") {
+
+                    list.appendChild(
+                        createElement("li", "", item)
+                    );
 
                 }
-            );
 
-            container.appendChild(button);
+            });
 
-        });
-
-    }
-
-
-    /* ==========================================
-       10. ALL NEWS GRID
-       ========================================== */
-
-    function renderNewsGrid() {
-
-        const container = document.getElementById(
-            "news-grid"
-        );
-
-        const count = document.getElementById(
-            "news-results-count"
-        );
-
-        if (!container) return;
-
-        container.replaceChildren();
-
-        const articles = getPublishedNews();
-
-        const filtered = selectedCategory === "All news"
-            ? articles
-            : articles.filter(article =>
-                article.category === selectedCategory
-            );
-
-        if (count) {
-
-            count.hidden = !articles.length;
-
-            count.textContent =
-                `${filtered.length} ` +
-                `${filtered.length === 1
-                    ? "article"
-                    : "articles"}`;
+            content.appendChild(list);
 
         }
 
-        if (!articles.length) {
 
-            container.appendChild(
-                createEmptyState(
-                    "News coming soon",
-                    "The latest SALT news and announcements will be published here."
-                )
+        /* Information box */
+
+        else if (block.type === "information") {
+
+            const informationBox = createElement(
+                "section",
+                "news-information-box"
             );
 
-            return;
-
-        }
-
-        if (!filtered.length) {
-
-            container.appendChild(
-                createEmptyState(
-                    "No articles in this category",
-                    "Select another category to explore more SALT news."
-                )
-            );
-
-            return;
-
-        }
-
-        filtered.forEach(article => {
-
-            container.appendChild(
-                createNewsCard(article)
-            );
-
-        });
-
-    }
-
-
-    /* ==========================================
-       11. INDIVIDUAL ARTICLE IMAGE
-       ========================================== */
-
-    function createArticleFigure(article) {
-
-        const imagePath = resolvePath(article.image);
-
-        if (!imagePath) return null;
-
-        const figure = createElement(
-            "figure",
-            "news-article-figure"
-        );
-
-        const image = createElement(
-            "img",
-            "news-article-image"
-        );
-
-        image.alt = article.imageAlt || "";
-
-        image.addEventListener(
-            "error",
-            () => figure.remove(),
-            { once: true }
-        );
-
-        image.src = imagePath;
-
-        figure.appendChild(image);
-
-        if (article.imageCaption) {
-
-            figure.appendChild(
+            informationBox.appendChild(
                 createElement(
-                    "figcaption",
+                    "h2",
                     "",
-                    article.imageCaption
+                    block.title || "Information"
                 )
             );
 
-        }
+            const items = Array.isArray(block.items)
+                ? block.items
+                : [];
 
-        return figure;
+            items.forEach(item => {
+
+                if (!item || !item.text) {
+                    return;
+                }
+
+                const row = createElement(
+                    "div",
+                    "news-information-row"
+                );
+
+                const icon = createElement(
+                    "span",
+                    "news-information-icon"
+                );
+
+                icon.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                icon.appendChild(
+                    createIcon(
+                        item.icon || "information",
+                        24
+                    )
+                );
+
+                row.appendChild(icon);
+
+                row.appendChild(
+                    createElement(
+                        "span",
+                        "news-information-text",
+                        item.text
+                    )
+                );
+
+                informationBox.appendChild(row);
+
+            });
+
+            content.appendChild(informationBox);
+
+        }
 
     }
 
 
-    /* ==========================================
-       12. INDIVIDUAL ARTICLE PAGE
-       ========================================== */
+    /* ==================================================
+       INDIVIDUAL NEWS ARTICLE
+       ================================================== */
 
-    function renderArticlePage() {
+    function renderArticle(articles) {
 
         const header = document.getElementById(
             "news-article-header"
@@ -1359,29 +1335,28 @@
             "news-article-content"
         );
 
-        if (!header || !content) return;
-
-        const params = new URLSearchParams(
-            window.location.search
-        );
-
-        const id = params.get("id");
-
-        const article = getPublishedNews().find(
-            item => item.id === id
-        );
+        if (!header || !content) {
+            return;
+        }
 
         header.replaceChildren();
 
         content.replaceChildren();
 
+        const parameters = new URLSearchParams(
+            window.location.search
+        );
+
+        const articleID = parameters.get("id");
+
+        const article = articles.find(item =>
+            item.id === articleID
+        );
+
 
         /* Missing or unpublished article */
 
         if (!article) {
-
-            document.title =
-                "Article not found | SALT";
 
             header.appendChild(
                 createElement(
@@ -1391,59 +1366,39 @@
                 )
             );
 
-            const empty = createEmptyState(
-                "This article is unavailable",
-                "It may have been removed or has not yet been published."
+            content.appendChild(
+                createElement(
+                    "p",
+                    "",
+                    "This article may have been removed or is not currently available."
+                )
             );
 
-            empty.appendChild(
+            content.appendChild(
                 createLink(
-                    "Return to SALT News",
+                    "← Back to all news",
                     resolvePath("pages/news.html"),
                     "btn btn-primary"
                 )
             );
-
-            content.appendChild(empty);
 
             return;
 
         }
 
 
-        /* Page title and description */
+        document.title = article.title + " | SALT";
 
-        document.title = `${article.title} | SALT`;
 
-        const description = document.querySelector(
-            'meta[name="description"]'
+        /* Yellow/green article header */
+
+        header.appendChild(
+            createLink(
+                "← Back to all news",
+                resolvePath("pages/news.html"),
+                "news-article-back"
+            )
         );
-
-        if (description && article.summary) {
-
-            description.content = article.summary;
-
-        }
-
-
-        /* Back to news link */
-
-        const back = createLink(
-            "",
-            resolvePath("pages/news.html"),
-            "news-back-link"
-        );
-
-        back.appendChild(createIcon("back"));
-
-        back.appendChild(
-            document.createTextNode("Back to SALT News")
-        );
-
-        header.appendChild(back);
-
-
-        /* Article header */
 
         header.appendChild(
             createMetadata(article)
@@ -1452,50 +1407,65 @@
         header.appendChild(
             createElement(
                 "h1",
-                "",
+                "news-article-title",
                 article.title
             )
         );
 
-        if (article.summary) {
+        header.appendChild(
+            createElement(
+                "p",
+                "news-article-summary",
+                article.summary || ""
+            )
+        );
 
-            header.appendChild(
-                createElement(
-                    "p",
-                    "news-article-intro",
-                    article.summary
-                )
+
+        /* Optional photograph */
+
+        const imageURL = resolvePath(article.image);
+
+        if (imageURL) {
+
+            const figure = createElement(
+                "figure",
+                "news-article-figure"
             );
 
-        }
+            const image = createElement("img");
 
+            image.src = imageURL;
 
-        /* Article image */
+            image.alt = article.imageAlt || "";
 
-        const figure = createArticleFigure(article);
+            figure.appendChild(image);
 
-        if (figure) content.appendChild(figure);
+            if (article.imageCaption) {
 
-
-        /* Article paragraphs */
-
-        const paragraphs = Array.isArray(article.content)
-            ? article.content
-            : [];
-
-        paragraphs.forEach(paragraph => {
-
-            if (typeof paragraph === "string") {
-
-                content.appendChild(
+                figure.appendChild(
                     createElement(
-                        "p",
+                        "figcaption",
                         "",
-                        paragraph
+                        article.imageCaption
                     )
                 );
 
             }
+
+            content.appendChild(figure);
+
+        }
+
+
+        /* Article content */
+
+        const blocks = Array.isArray(article.content)
+            ? article.content
+            : [];
+
+        blocks.forEach(block => {
+
+            renderContentBlock(block, content);
 
         });
 
@@ -1556,58 +1526,54 @@
 
         content.appendChild(footer);
 
-
-        /* Related articles */
-
-        renderRelatedArticles(article);
+        renderRelatedArticles(article, articles);
 
     }
 
 
-    /* ==========================================
-       13. RELATED ARTICLES
-       ========================================== */
+    /* ==================================================
+       RELATED ARTICLES
+       ================================================== */
 
-    function renderRelatedArticles(currentArticle) {
+    function renderRelatedArticles(article, articles) {
 
         const section = document.getElementById(
             "news-related"
         );
 
-        const container = document.getElementById(
+        const grid = document.getElementById(
             "news-related-grid"
         );
 
-        if (!section || !container) return;
+        if (!section || !grid) {
+            return;
+        }
 
-        container.replaceChildren();
+        grid.replaceChildren();
 
-        const otherArticles = getPublishedNews()
-            .filter(article =>
-                article.id !== currentArticle.id
-            );
-
-        const sameCategory = otherArticles.filter(
-            article =>
-                article.category === currentArticle.category
+        const others = articles.filter(item =>
+            item.id !== article.id
         );
 
-        const otherCategories = otherArticles.filter(
-            article =>
-                article.category !== currentArticle.category
+        const sameCategory = others.filter(item =>
+            item.category === article.category
+        );
+
+        const differentCategory = others.filter(item =>
+            item.category !== article.category
         );
 
         const related = [
             ...sameCategory,
-            ...otherCategories
+            ...differentCategory
         ].slice(0, 3);
 
         section.hidden = !related.length;
 
-        related.forEach(article => {
+        related.forEach(item => {
 
-            container.appendChild(
-                createNewsCard(article)
+            grid.appendChild(
+                createNewsCard(item)
             );
 
         });
@@ -1615,32 +1581,33 @@
     }
 
 
-    /* ==========================================
-       14. INITIALISE NEWS PAGES
-       ========================================== */
+    /* ==================================================
+       INITIALISE
+       ================================================== */
 
-    function initialiseNews() {
+    function initialise() {
 
-        renderFeaturedNews();
+        const articles = getPublishedNews();
 
-        renderFilters();
+        renderFeaturedNews(articles);
 
-        renderNewsGrid();
+        renderAllNews(articles);
 
-        renderArticlePage();
+        renderArticle(articles);
 
     }
+
 
     if (document.readyState === "loading") {
 
         document.addEventListener(
             "DOMContentLoaded",
-            initialiseNews
+            initialise
         );
 
     } else {
 
-        initialiseNews();
+        initialise();
 
     }
 
