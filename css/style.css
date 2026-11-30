@@ -1,0 +1,599 @@
+
+/* ==================================================
+   SALT WEBSITE
+   Scottish Association for Language Teachers
+   Global Stylesheet
+   ================================================== */
+
+
+/* ==================================================
+   1. FONTS
+   ================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+
+/* ==================================================
+   2. BRAND VARIABLES
+   ================================================== */
+
+:root {
+
+    /* Primary colours */
+
+    --salt-yellow: #CCCC33;
+    --salt-purple: #5B2882;
+
+    /* Secondary colours */
+
+    --salt-lavender: #A783C2;
+    --salt-olive: #9CB244;
+    --salt-periwinkle: #A4B0E0;
+
+    /* Neutral colours */
+
+    --white: #FFFFFF;
+    --charcoal: #29232E;
+    --dark-purple: #35204A;
+    --light-lavender: #F7F4FA;
+    --light-yellow: #F5F5D7;
+    --border-colour: #E5DDEA;
+
+    /* Typography */
+
+    --font-heading: 'Fredoka', Arial, sans-serif;
+    --font-body: 'Nunito', Arial, sans-serif;
+
+    /* Layout */
+
+    --container-width: 1200px;
+    --container-padding: 24px;
+    --section-padding: 64px;
+
+    /* Borders */
+
+    --radius-small: 6px;
+    --radius-medium: 12px;
+    --radius-large: 20px;
+
+    /* Shadows */
+
+    --shadow-small: 0 2px 8px rgba(53, 32, 74, 0.08);
+    --shadow-medium: 0 6px 20px rgba(53, 32, 74, 0.12);
+
+    /* Transitions */
+
+    --transition: 0.2s ease;
+}
+
+
+/* ==================================================
+   3. RESET AND BASE STYLES
+   ================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--white);
+    color: var(--charcoal);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--salt-purple);
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--dark-purple);
+}
+
+::selection {
+    background: var(--salt-yellow);
+    color: var(--dark-purple);
+}
+
+
+/* ==================================================
+   4. TYPOGRAPHY
+   ================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--salt-purple);
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+strong {
+    font-weight: 800;
+}
+
+.text-centre {
+    text-align: center;
+}
+
+.text-purple {
+    color: var(--salt-purple);
+}
+
+.text-white {
+    color: var(--white);
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--salt-purple);
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+
+/* ==================================================
+   5. GLOBAL LAYOUT
+   ================================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+}
+
+.section {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+.section-heading p {
+    font-size: 1.1rem;
+}
+
+.content-narrow {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==================================================
+   6. BACKGROUND COLOURS
+   ================================================== */
+
+.bg-white {
+    background-color: var(--white);
+}
+
+.bg-yellow {
+    background-color: var(--salt-yellow);
+}
+
+.bg-purple {
+    background-color: var(--salt-purple);
+    color: var(--white);
+}
+
+.bg-lavender {
+    background-color: var(--salt-lavender);
+    color: var(--dark-purple);
+}
+
+.bg-light-lavender {
+    background-color: var(--light-lavender);
+}
+
+.bg-light-yellow {
+    background-color: var(--light-yellow);
+}
+
+.bg-purple h1,
+.bg-purple h2,
+.bg-purple h3,
+.bg-purple h4,
+.bg-purple .eyebrow,
+.bg-purple a {
+    color: var(--white);
+}
+
+
+/* ==================================================
+   7. SALT TARTAN
+   ================================================== */
+
+.tartan-strip {
+    width: 100%;
+    height: 12px;
+
+    background-color: var(--salt-lavender);
+
+    background-image:
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 18px,
+            rgba(91, 40, 130, 0.65) 18px,
+            rgba(91, 40, 130, 0.65) 25px,
+            transparent 25px,
+            transparent 29px,
+            rgba(204, 204, 51, 0.9) 29px,
+            rgba(204, 204, 51, 0.9) 30px,
+            transparent 30px,
+            transparent 36px,
+            rgba(255, 255, 255, 0.65) 36px,
+            rgba(255, 255, 255, 0.65) 37px,
+            transparent 37px,
+            transparent 48px
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(91, 40, 130, 0.55) 2px,
+            rgba(91, 40, 130, 0.55) 5px,
+            transparent 5px,
+            transparent 7px,
+            rgba(255, 255, 255, 0.55) 7px,
+            rgba(255, 255, 255, 0.55) 8px,
+            transparent 8px,
+            transparent 12px
+        );
+}
+
+.tartan-strip-thick {
+    height: 24px;
+}
+
+
+/* ==================================================
+   8. BUTTONS
+   ================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 12px 24px;
+
+    border: 2px solid transparent;
+    border-radius: var(--radius-small);
+
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--salt-purple);
+    border-color: var(--salt-purple);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-purple);
+    border-color: var(--dark-purple);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background-color: var(--salt-yellow);
+    border-color: var(--salt-yellow);
+    color: var(--dark-purple);
+}
+
+.btn-secondary:hover {
+    background-color: var(--light-yellow);
+    border-color: var(--light-yellow);
+    color: var(--dark-purple);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--salt-purple);
+    color: var(--salt-purple);
+}
+
+.btn-outline:hover {
+    background-color: var(--salt-purple);
+    color: var(--white);
+}
+
+.btn-white {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--salt-purple);
+}
+
+.btn-white:hover {
+    background-color: var(--light-lavender);
+    border-color: var(--light-lavender);
+    color: var(--dark-purple);
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* ==================================================
+   9. CONTENT CARDS
+   ================================================== */
+
+.card {
+    padding: 28px;
+    background-color: var(--white);
+    border: 1px solid var(--border-colour);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-small);
+}
+
+.card-lavender {
+    background-color: var(--light-lavender);
+}
+
+.card-yellow {
+    background-color: var(--light-yellow);
+}
+
+.card-purple {
+    background-color: var(--salt-purple);
+    color: var(--white);
+    border-color: var(--salt-purple);
+}
+
+.card-purple h2,
+.card-purple h3,
+.card-purple h4,
+.card-purple a {
+    color: var(--white);
+}
+
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: var(--charcoal);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.card-link:hover {
+    color: var(--charcoal);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+
+/* ==================================================
+   10. GRID LAYOUTS
+   ================================================== */
+
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+
+/* ==================================================
+   11. ACCESSIBILITY
+   ================================================== */
+
+:focus-visible {
+    outline: 3px solid var(--salt-purple);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 2px var(--white);
+}
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 9999;
+
+    padding: 12px 20px;
+
+    background-color: var(--salt-purple);
+    color: var(--white);
+    border-radius: var(--radius-small);
+
+    font-weight: 800;
+}
+
+.skip-link:focus {
+    top: 16px;
+    color: var(--white);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ==================================================
+   12. RESPONSIVE LAYOUT
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    :root {
+        --section-padding: 48px;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    :root {
+        --container-padding: 18px;
+        --section-padding: 36px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .section-heading {
+        margin-bottom: 24px;
+    }
+
+    .tartan-strip {
+        height: 10px;
+    }
+
+    .tartan-strip-thick {
+        height: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .btn:hover,
+    .card-link:hover {
+        transform: none;
+    }
+
+}

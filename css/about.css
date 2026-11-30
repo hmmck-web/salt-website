@@ -1,0 +1,283 @@
+
+/* ==================================================
+   SALT WEBSITE
+   About SALT Pages
+   ================================================== */
+
+
+/* ==============================================
+   1. PAGE BANNER
+   ============================================== */
+
+.about-hero {
+    background: #CCCC33;
+    padding: 48px 0;
+}
+
+.about-hero h1 {
+    color: #35204A;
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    margin-bottom: 16px;
+}
+
+.about-hero p {
+    color: #35204A;
+    font-size: 1.15rem;
+    max-width: 750px;
+    line-height: 1.7;
+}
+
+
+/* ==============================================
+   2. WHO WE ARE
+   ============================================== */
+
+.about-introduction {
+    background: #FFFFFF;
+}
+
+.about-intro-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.about-intro-content h2 {
+    margin-bottom: 20px;
+}
+
+.about-intro-content p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.about-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-illustration svg,
+.about-illustration img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+}
+
+
+/* ==============================================
+   3. OUR AIMS
+   ============================================== */
+
+.about-aims {
+    background: #F7F4FA;
+    scroll-margin-top: 30px;
+}
+
+.about-section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 36px;
+}
+
+.about-section-heading h2 {
+    margin-bottom: 16px;
+}
+
+.aims-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.aim-card {
+    padding: 32px;
+    border-radius: 20px;
+    color: #35204A;
+}
+
+.aim-support {
+    background: #E9DDF2;
+}
+
+.aim-connect {
+    background: #F5F5CF;
+}
+
+.aim-inspire {
+    background: #E3E7F7;
+}
+
+.aim-champion {
+    background: #E6EDCE;
+}
+
+.aim-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background: #FFFFFF;
+    color: #5B2882;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.aim-icon svg {
+    width: 38px;
+    height: 38px;
+}
+
+.aim-card h3 {
+    color: #5B2882;
+    font-size: 1.65rem;
+    margin-bottom: 12px;
+}
+
+.aim-card p {
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* ==============================================
+   4. RELATED PAGE LINKS
+   ============================================== */
+
+.about-related {
+    background: #FFFFFF;
+}
+
+.about-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.about-link-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    border: 2px solid #E9DDF2;
+    border-radius: 20px;
+    background: #FFFFFF;
+    color: #35204A;
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.about-link-card:hover {
+    transform: translateY(-4px);
+    border-color: #5B2882;
+    box-shadow: 0 6px 18px rgba(53, 32, 74, 0.1);
+    text-decoration: none;
+}
+
+.about-link-card:focus-visible {
+    outline: 3px solid #5B2882;
+    outline-offset: 4px;
+}
+
+.about-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: #F7F4FA;
+    color: #5B2882;
+    margin-bottom: 18px;
+}
+
+.about-link-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.about-link-card h3 {
+    color: #5B2882;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.about-link-card p {
+    margin-bottom: 24px;
+    line-height: 1.7;
+}
+
+.about-link-text {
+    margin-top: auto;
+    color: #5B2882;
+    font-weight: 800;
+}
+
+
+/* ==============================================
+   5. RESPONSIVE DESIGN
+   ============================================== */
+
+@media (max-width: 900px) {
+
+    .about-intro-grid {
+        gap: 30px;
+    }
+
+    .aim-card,
+    .about-link-card {
+        padding: 24px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .about-hero {
+        padding: 36px 0;
+    }
+
+    .about-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .about-illustration svg,
+    .about-illustration img {
+        max-width: 260px;
+    }
+
+    .aims-grid,
+    .about-links-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .about-section-heading {
+        margin-bottom: 24px;
+    }
+
+}
+
+
+/* ==============================================
+   6. REDUCED MOTION
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-link-card {
+        transition: none;
+    }
+
+    .about-link-card:hover {
+        transform: none;
+    }
+
+}

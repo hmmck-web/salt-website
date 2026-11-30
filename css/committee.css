@@ -1,0 +1,230 @@
+
+/* ==================================================
+   SALT WEBSITE
+   Committee Page
+   ================================================== */
+
+
+/* ==============================================
+   1. CO-CHAIRS SECTION
+   ============================================== */
+
+.committee-chairs {
+    background: #FFFFFF;
+}
+
+.chairs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* ==============================================
+   2. COMMITTEE MEMBERS SECTION
+   ============================================== */
+
+.committee-members {
+    background: #F7F4FA;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* ==============================================
+   3. SHARED COMMITTEE CARDS
+   ============================================== */
+
+.committee-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 16px;
+    border-radius: 20px;
+    height: 100%;
+    min-width: 0;
+}
+
+.committee-card h3 {
+    color: #35204A;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.committee-role {
+    color: #5B2882;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* ==============================================
+   4. CO-CHAIR CARDS
+   ============================================== */
+
+.chair-card {
+    background: #E9DDF2;
+    border: 2px solid #A783C2;
+    padding: 36px 24px;
+}
+
+.chair-card h3 {
+    font-size: 1.4rem;
+}
+
+.chair-card .committee-role {
+    font-size: 1.05rem;
+}
+
+
+/* ==============================================
+   5. COMMITTEE MEMBER CARDS
+   ============================================== */
+
+.member-card {
+    background: #FFFFFF;
+    border: 2px solid #E9DDF2;
+}
+
+
+/* ==============================================
+   6. MEMBER ICONS
+   ============================================== */
+
+.committee-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #F7F4FA;
+    color: #5B2882;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+}
+
+.committee-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.chair-card .committee-icon {
+    width: 84px;
+    height: 84px;
+    background: #FFFFFF;
+}
+
+.chair-card .committee-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+
+/* ==============================================
+   7. CONTACT SECTION
+   ============================================== */
+
+.committee-contact {
+    background: #FFFFFF;
+    text-align: center;
+}
+
+.committee-contact-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.committee-contact h2 {
+    margin-bottom: 16px;
+}
+
+.committee-contact p {
+    margin-bottom: 24px;
+    line-height: 1.7;
+}
+
+
+/* ==============================================
+   8. EMPTY STATE
+   ============================================== */
+
+.committee-empty {
+    grid-column: 1 / -1;
+    padding: 30px;
+    background: #FFFFFF;
+    border: 2px solid #E9DDF2;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.committee-empty p {
+    margin: 0;
+}
+
+
+/* ==============================================
+   9. RESPONSIVE DESIGN
+   ============================================== */
+
+@media (max-width: 1100px) {
+
+    .members-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .members-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .chairs-grid {
+        gap: 18px;
+    }
+
+    .chair-card {
+        padding: 28px 18px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .chairs-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .members-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .member-card {
+        padding: 24px 12px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .members-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

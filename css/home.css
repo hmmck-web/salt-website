@@ -1,0 +1,426 @@
+
+/* ==================================================
+   SALT WEBSITE
+   Homepage Stylesheet
+   ================================================== */
+
+
+/* ==================================================
+   1. WELCOME BANNER
+   ================================================== */
+
+.home-hero {
+    background: var(--salt-yellow);
+    padding: 64px 0;
+    overflow: hidden;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 24px;
+    line-height: 1.12;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.hero-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-illustration svg,
+.hero-illustration img {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+}
+
+
+/* ==================================================
+   2. EXPLORE SALT
+   ================================================== */
+
+.home-explore {
+    background: var(--white);
+}
+
+.explore-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    height: 100%;
+    padding: 30px;
+
+    border: 2px solid transparent;
+    border-radius: var(--radius-large);
+
+    color: var(--dark-purple);
+    text-decoration: none;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.explore-card:hover {
+    color: var(--dark-purple);
+    transform: translateY(-5px);
+    border-color: var(--salt-purple);
+    box-shadow: var(--shadow-medium);
+}
+
+.explore-about {
+    background: var(--light-lavender);
+}
+
+.explore-conference {
+    background: var(--light-yellow);
+}
+
+.explore-clpl {
+    background: #E3E7F7;
+}
+
+.explore-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+    margin-bottom: 22px;
+
+    background: var(--white);
+    color: var(--salt-purple);
+    border-radius: 18px;
+}
+
+.explore-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+.explore-card h3 {
+    font-size: 1.65rem;
+    margin-bottom: 12px;
+}
+
+.explore-card p {
+    margin-bottom: 24px;
+}
+
+.explore-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: auto;
+
+    color: var(--salt-purple);
+    font-weight: 900;
+}
+
+
+/* ==================================================
+   3. CONFERENCE SPOTLIGHT
+   ================================================== */
+
+.conference-spotlight {
+    position: relative;
+    overflow: hidden;
+
+    background: var(--salt-purple);
+    color: var(--white);
+}
+
+.spotlight-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.spotlight-content {
+    position: relative;
+    z-index: 1;
+}
+
+.spotlight-content .eyebrow {
+    color: var(--salt-yellow);
+}
+
+.spotlight-content h2 {
+    color: var(--white);
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.spotlight-content p {
+    font-size: 1.15rem;
+    margin-bottom: 24px;
+}
+
+.spotlight-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spotlight-illustration svg,
+.spotlight-illustration img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+}
+
+
+/* ==================================================
+   4. LATEST NEWS
+   ================================================== */
+
+.home-news {
+    background: var(--light-lavender);
+}
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    overflow: hidden;
+
+    background: var(--white);
+    border: 1px solid var(--border-colour);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-small);
+}
+
+.news-card-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    background: var(--salt-lavender);
+}
+
+.news-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-card-image svg {
+    width: 64px;
+    height: 64px;
+    color: var(--salt-purple);
+}
+
+.news-image-purple {
+    background: var(--salt-lavender);
+}
+
+.news-image-yellow {
+    background: var(--salt-yellow);
+}
+
+.news-image-blue {
+    background: var(--salt-periwinkle);
+}
+
+.news-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 24px;
+}
+
+.news-date {
+    margin-bottom: 10px;
+    color: var(--salt-purple);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.news-card-content h3 {
+    margin-bottom: 12px;
+}
+
+.news-card-content p {
+    margin-bottom: 20px;
+}
+
+.news-read-more {
+    margin-top: auto;
+    color: var(--salt-purple);
+    font-weight: 800;
+}
+
+.news-view-all {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.news-empty {
+    padding: 30px;
+    background: var(--white);
+    border-radius: var(--radius-large);
+    text-align: center;
+}
+
+
+/* ==================================================
+   5. PARTNER ORGANISATIONS
+   ================================================== */
+
+.home-partners {
+    background: var(--white);
+}
+
+.partner-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 48px;
+
+    margin-top: 32px;
+}
+
+.partner-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100px;
+    max-width: 220px;
+    padding: 16px;
+}
+
+.partner-logo img {
+    max-width: 180px;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+.partners-link {
+    margin-top: 28px;
+    text-align: center;
+}
+
+
+/* ==================================================
+   6. RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    .home-hero {
+        padding: 48px 0;
+    }
+
+    .hero-inner,
+    .spotlight-inner {
+        gap: 28px;
+    }
+
+    .explore-card {
+        padding: 24px;
+    }
+
+    .explore-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .news-card-content {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .home-hero {
+        padding: 36px 0;
+    }
+
+    .hero-inner,
+    .spotlight-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-content,
+    .spotlight-content {
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero-content p {
+        font-size: 1.05rem;
+    }
+
+    .hero-content .button-group,
+    .spotlight-content .button-group {
+        justify-content: center;
+    }
+
+    .hero-illustration svg,
+    .hero-illustration img {
+        max-width: 300px;
+    }
+
+    .spotlight-illustration svg,
+    .spotlight-illustration img {
+        max-width: 240px;
+    }
+
+    .partner-logos {
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content .button-group .btn {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .explore-card:hover {
+        transform: none;
+    }
+
+}

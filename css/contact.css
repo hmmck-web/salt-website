@@ -1,0 +1,557 @@
+
+/* ==============================================
+   SALT – CONTACT PAGE
+   ============================================== */
+
+
+/* ==============================================
+   1. HERO BANNER
+   ============================================== */
+
+.contact-hero {
+    background: #CCCC33;
+    color: #35204A;
+    padding: 65px 0;
+}
+
+.contact-hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.contact-hero h1 {
+    color: #5B2882;
+    margin-bottom: 18px;
+}
+
+.contact-hero p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    max-width: 650px;
+    margin-bottom: 20px;
+}
+
+.contact-hero-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-hero-illustration svg {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+}
+
+
+/* ==============================================
+   2. SECTION HEADINGS
+   ============================================== */
+
+.contact-section-heading {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 36px;
+}
+
+.contact-section-heading h2 {
+    color: #5B2882;
+    margin-bottom: 12px;
+}
+
+.contact-section-heading p {
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* ==============================================
+   3. MAIN CONTACT SECTION
+   ============================================== */
+
+.contact-main {
+    background: #5B2882;
+    color: #FFFFFF;
+}
+
+.contact-main .contact-section-heading h2,
+.contact-main .contact-section-heading p {
+    color: #FFFFFF;
+}
+
+.contact-email-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #FFFFFF;
+    color: #35204A;
+    border: 2px solid #FFFFFF;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.contact-email-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    background: #E9DDF2;
+    color: #5B2882;
+    border-radius: 50%;
+}
+
+.contact-email-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+.contact-email-card h3 {
+    color: #5B2882;
+    font-size: 1.7rem;
+    margin: 0;
+}
+
+.contact-email-card p {
+    max-width: 550px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.contact-email-address {
+    color: #5B2882;
+    font-size: 1.15rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.contact-email-address:hover {
+    text-decoration: underline;
+}
+
+.contact-email-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 26px;
+    background: #CCCC33;
+    color: #35204A;
+    border: 2px solid #CCCC33;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.contact-email-button:hover {
+    background: #5B2882;
+    border-color: #5B2882;
+    color: #FFFFFF;
+}
+
+.contact-email-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.contact-email-note {
+    font-size: 0.85rem;
+    color: #5D5266;
+}
+
+
+/* ==============================================
+   4. CONTACT DETAILS PLACEHOLDER
+   ============================================== */
+
+.contact-unavailable {
+    width: 100%;
+    max-width: 550px;
+    padding: 18px;
+    background: #F5F5CF;
+    border: 1px solid #CCCC33;
+    border-radius: 10px;
+    color: #35204A;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* ==============================================
+   5. ENQUIRY CATEGORIES
+   ============================================== */
+
+.contact-enquiries {
+    background: #FFFFFF;
+    color: #35204A;
+}
+
+.contact-enquiries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.contact-enquiry-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 28px;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.contact-enquiry-card:hover {
+    transform: translateY(-4px);
+    border-color: #5B2882;
+    box-shadow: 0 8px 22px rgba(53, 32, 74, 0.1);
+}
+
+
+/* ==============================================
+   6. ENQUIRY CARD COLOURS
+   ============================================== */
+
+.contact-colour-lavender {
+    background: #E9DDF2;
+}
+
+.contact-colour-yellow {
+    background: #F5F5CF;
+}
+
+.contact-colour-blue {
+    background: #E3E7F7;
+}
+
+.contact-colour-green {
+    background: #E6EDCE;
+}
+
+
+/* ==============================================
+   7. ENQUIRY CARD CONTENT
+   ============================================== */
+
+.contact-enquiry-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #5B2882;
+}
+
+.contact-enquiry-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.contact-enquiry-card h3 {
+    color: #5B2882;
+    font-size: 1.3rem;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.contact-enquiry-card p {
+    color: #35204A;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.contact-enquiry-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+    color: #5B2882;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.contact-enquiry-link:hover {
+    text-decoration: underline;
+}
+
+.contact-enquiry-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ==============================================
+   8. SOCIAL MEDIA SECTION
+   ============================================== */
+
+.contact-social {
+    background: #CCCC33;
+    color: #35204A;
+}
+
+.contact-social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.contact-social-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 32px 24px;
+    background: #FFFFFF;
+    color: #5B2882;
+    border: 2px solid #5B2882;
+    border-radius: 18px;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.contact-social-card:hover {
+    background: #5B2882;
+    color: #FFFFFF;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(53, 32, 74, 0.15);
+}
+
+.contact-social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #E9DDF2;
+    color: #5B2882;
+}
+
+.contact-social-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.contact-social-card h3 {
+    color: inherit;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.contact-social-card p {
+    color: inherit;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.contact-social-link-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.contact-social-link-label svg {
+    width: 16px;
+    height: 16px;
+}
+
+.contact-social-grid:has(
+    .contact-social-card:only-child
+) {
+    grid-template-columns: minmax(0, 340px);
+    justify-content: center;
+}
+
+
+/* ==============================================
+   9. EMPTY STATES
+   ============================================== */
+
+.contact-empty {
+    grid-column: 1 / -1;
+    padding: 30px;
+    background: #F7F4FA;
+    border: 2px dashed #A783C2;
+    border-radius: 16px;
+    color: #35204A;
+    text-align: center;
+}
+
+.contact-empty h3 {
+    color: #5B2882;
+    margin-bottom: 12px;
+}
+
+.contact-empty p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+
+/* ==============================================
+   10. ACCESSIBILITY
+   ============================================== */
+
+.contact-email-button:focus-visible,
+.contact-email-address:focus-visible,
+.contact-enquiry-link:focus-visible,
+.contact-social-card:focus-visible {
+    outline: 3px solid #5B2882;
+    outline-offset: 5px;
+}
+
+.contact-social[hidden],
+.contact-enquiries[hidden],
+.contact-email-button[hidden],
+.contact-email-address[hidden],
+.contact-enquiry-link[hidden] {
+    display: none;
+}
+
+
+/* ==============================================
+   11. RESPONSIVE LAYOUT
+   ============================================== */
+
+@media (max-width: 1000px) {
+
+    .contact-enquiries-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-hero-grid {
+        gap: 30px;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .contact-hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .contact-hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .contact-hero-illustration svg {
+        max-width: 260px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .contact-hero {
+        padding: 40px 0;
+    }
+
+    .contact-section-heading {
+        margin-bottom: 26px;
+    }
+
+    .contact-email-card {
+        padding: 30px 22px;
+    }
+
+    .contact-enquiries-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .contact-enquiry-card {
+        padding: 24px;
+    }
+
+    .contact-social-grid {
+        gap: 16px;
+    }
+
+    .contact-social-card {
+        padding: 24px 16px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .contact-email-card {
+        padding: 24px 18px;
+    }
+
+    .contact-email-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .contact-email-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .contact-email-address {
+        font-size: 1rem;
+    }
+
+    .contact-social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-social-card {
+        padding: 24px;
+    }
+
+}
+
+
+/* ==============================================
+   12. REDUCED MOTION
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-email-button,
+    .contact-enquiry-card,
+    .contact-social-card {
+        transition: none;
+    }
+
+    .contact-enquiry-card:hover,
+    .contact-social-card:hover {
+        transform: none;
+    }
+
+}

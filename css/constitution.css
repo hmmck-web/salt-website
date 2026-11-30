@@ -1,0 +1,193 @@
+
+/* ==================================================
+   SALT WEBSITE
+   Constitution Page
+   ================================================== */
+
+
+/* ==============================================
+   1. CONSTITUTION SECTION
+   ============================================== */
+
+.constitution-section {
+    background: #FFFFFF;
+}
+
+.constitution-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.constitution-content h2 {
+    margin-bottom: 20px;
+}
+
+.constitution-content > p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+
+/* ==============================================
+   2. DOCUMENT CARD
+   ============================================== */
+
+.constitution-document {
+    background: #F7F4FA;
+    border: 2px solid #E9DDF2;
+    border-radius: 20px;
+    padding: 32px;
+    margin-top: 30px;
+}
+
+.constitution-document-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.constitution-document-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    background: #E9DDF2;
+    color: #5B2882;
+    border-radius: 18px;
+    flex-shrink: 0;
+}
+
+.constitution-document-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+.constitution-document-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.constitution-document-info h3 {
+    color: #5B2882;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.constitution-document-info p {
+    color: #35204A;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ==============================================
+   3. DOCUMENT PLACEHOLDER
+   ============================================== */
+
+.constitution-placeholder {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #F5F5CF;
+    color: #35204A;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.constitution-placeholder svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.constitution-placeholder p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+
+/* ==============================================
+   4. FUTURE DOCUMENT BUTTONS
+   ============================================== */
+
+.constitution-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.constitution-revision {
+    font-size: 0.9rem;
+    color: #35204A;
+    margin-top: 16px;
+}
+
+
+/* ==============================================
+   5. CONTACT SECTION
+   ============================================== */
+
+.constitution-contact {
+    background: #F7F4FA;
+    text-align: center;
+}
+
+.constitution-contact-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.constitution-contact h2 {
+    margin-bottom: 16px;
+}
+
+.constitution-contact p {
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+
+/* ==============================================
+   6. RESPONSIVE DESIGN
+   ============================================== */
+
+@media (max-width: 700px) {
+
+    .constitution-document {
+        padding: 24px;
+    }
+
+    .constitution-document-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .constitution-document-icon {
+        width: 64px;
+        height: 64px;
+    }
+
+    .constitution-document-icon svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .constitution-placeholder {
+        padding: 16px;
+    }
+
+    .constitution-actions {
+        flex-direction: column;
+    }
+
+    .constitution-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+}
